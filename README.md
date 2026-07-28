@@ -81,5 +81,7 @@ If you use the Qt version, you need to execute `uv run pyinstaller -F --noconsol
 ## License
 AGPL License - Feel free to fork and mess around but you need to open source everything. To prevent NetDisk providers from using it.
 
+Dual License - **NO!**
+
 ## Inspired by
 The incident of "Quark Cloud Drive cleans the resource of the movie"
