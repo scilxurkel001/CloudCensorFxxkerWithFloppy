@@ -6,7 +6,6 @@ import threading
 import hashlib
 import json
 import tempfile
-import webbrowser
 import zipfile
 import sys
 import platform
@@ -14,13 +13,19 @@ import platform
 from PySide2.QtWidgets import (
     QApplication, QMainWindow, QWidget, QLabel, QLineEdit, 
     QPushButton, QProgressBar, QGroupBox, 
-    QVBoxLayout, QHBoxLayout, QFileDialog, QMessageBox, QFrame,
-    QDialog
+    QVBoxLayout, QHBoxLayout, QFileDialog, QMessageBox, QFrame
 )
 from PySide2.QtCore import Qt, Signal, Slot, QThread
 from PySide2.QtGui import QFontDatabase, QFont, QPalette, QColor
 
 from pyfatfs.PyFatFS import PyFatFS
+
+def compute_sha256(file_path):
+    h = hashlib.sha256()
+    with open(file_path, 'rb') as f:
+        for b in iter(lambda: f.read(65536), b''):
+            h.update(b)
+    return h.hexdigest()
 
 # ============ Working Thread ============
 class ExtractionWorker(QThread):
@@ -189,7 +194,7 @@ class FloppyExtractorApp(QMainWindow):
 
     def init_ui(self):
         """Initialize the user interface"""
-        self.setWindowTitle("CloudCensorFxxkerWithFloppy - Extractor - v2.10a Based on Qt5")
+        self.setWindowTitle("CloudCensorFxxkerWithFloppy - Extractor - v2.10b Based on Qt5")
         self.resize(900, 600)
         self.setMinimumSize(500, 400)
 
@@ -364,6 +369,7 @@ if __name__ == "__main__":
     dark_palette.setColor(QPalette.Disabled, QPalette.WindowText, QColor(127, 127, 127))
 
     app.setPalette(dark_palette)
+    
     # Fix ToolTip style for better visibility in dark mode
     app.setStyleSheet("QToolTip { color: #ffffff; background-color: #2a82da; border: 1px solid white; }")
     # =====================================================
